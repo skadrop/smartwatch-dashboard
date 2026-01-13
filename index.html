@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartWatch Mental Health Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <h2>SmartWatch</h2>
+        </div>
+        <nav class="menu">
+            <a href="#" class="menu-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+            </a>
+            <a href="#" class="menu-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                Real-Time Data
+            </a>
+            <a href="#" class="menu-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3v18h18"></path>
+                    <path d="M18 17V9"></path>
+                    <path d="M13 17V5"></path>
+                    <path d="M8 17v-3"></path>
+                </svg>
+                Riwayat Stres
+            </a>
+            <a href="#" class="menu-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                AI Prediction
+            </a>
+            <a href="#" class="menu-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+                Breathing
+            </a>
+            <a href="#" class="menu-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6m5.657-13.657l-4.243 4.243m-2.828 2.828l-4.243 4.243m16.97 0l-4.243-4.243m-2.828-2.828l-4.243-4.243"></path>
+                </svg>
+                Settings
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    Device Connected
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m5.657-13.657l-4.243 4.243m-2.828 2.828l-4.243 4.243m16.97 0l-4.243-4.243m-2.828-2.828l-4.243-4.243"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <div class="user-avatar">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="User">
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content-wrapper">
+            <!-- Dashboard Page -->
+            <div class="dashboard" id="dashboardPage">
+                <div class="main-column">
+                <!-- Status Card -->
+                <div class="status-card" id="statusCard">
+                    <h2>Kondisi Mental Saat Ini</h2>
+                    <div class="status-content">
+                        <div class="status-text" id="statusText">STABIL</div>
+                        <p class="status-desc" id="statusDesc">Kondisi Terkendali</p>
+                    </div>
+                </div>
+
+                <!-- Sensor Cards -->
+                <div class="sensor-grid">
+                    <div class="sensor-card heart-rate">
+                        <div class="sensor-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                            <span>Heart Rate</span>
+                        </div>
+                        <div class="sensor-value" id="heartRate">78</div>
+                        <div class="sensor-unit">bpm</div>
+                    </div>
+
+                    <div class="sensor-card hrv">
+                        <div class="sensor-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            <span>HRV</span>
+                        </div>
+                        <div class="sensor-value" id="hrv">62</div>
+                        <div class="sensor-unit">ms</div>
+                    </div>
+
+                    <div class="sensor-card eda">
+                        <div class="sensor-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                            </svg>
+                            <span>EDA</span>
+                        </div>
+                        <div class="sensor-value" id="eda">2.5</div>
+                        <div class="sensor-unit">Normal</div>
+                    </div>
+
+                    <div class="sensor-card temp">
+                        <div class="sensor-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                            </svg>
+                            <span>Suhu Kulit</span>
+                        </div>
+                        <div class="sensor-value" id="temp">36.5</div>
+                        <div class="sensor-unit">°C</div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        <h3>Grafik Emosi Harian</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="emotionChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <span class="legend-color green"></span>
+                            <span>Rendah</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color yellow"></span>
+                            <span>Sedang</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color red"></span>
+                            <span>Tinggi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breathing Button -->
+                <button class="breathing-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                    </svg>
+                    Mulai Latihan Pernapasan
+                </button>
+            </div>
+
+            <!-- Right Column -->
+            <div class="side-column">
+                <!-- History Card -->
+                <div class="card history-card">
+                    <div class="card-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <h3>Riwayat Lonjakan Stres</h3>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <!-- Dynamically filled by JS -->
+                    </div>
+                </div>
+
+                <!-- AI Prediction Card -->
+                <div class="card ai-card">
+                    <div class="card-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                        </svg>
+                        <h3>AI Prediction</h3>
+                    </div>
+                    <div class="prediction-item">
+                        <div class="prediction-label">Burnout Risk: 72%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    <div class="prediction-item">
+                        <div class="prediction-label">Depression Risk: 34%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 34%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Card -->
+                <div class="card recommend-card">
+                    <div class="card-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="8 12 12 16 16 12"></polyline>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                        </svg>
+                        <h3>Rekomendasi</h3>
+                    </div>
+                    <div class="recommend-list">
+                        <div class="recommend-item">
+                            <span class="dot blue"></span>
+                            Istirahat 15 menit
+                        </div>
+                        <div class="recommend-item">
+                            <span class="dot purple"></span>
+                            Latihan pernapasan
+                        </div>
+                        <div class="recommend-item">
+                            <span class="dot orange"></span>
+                            Kurangi layar malam
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+        </footer>
+
+        <!-- Real-Time Data Page -->
+        <div class="page-content" id="realtimePage" style="display: none;">
+            <div class="page-header">
+                <h2>Real-Time Data Monitoring</h2>
+                <p>Pemantauan data sensor secara langsung</p>
+            </div>
+            
+            <div class="realtime-grid">
+                <div class="realtime-card">
+                    <div class="realtime-icon heart">❤️</div>
+                    <h3>Heart Rate</h3>
+                    <div class="realtime-value" id="rt-heartRate">78</div>
+                    <div class="realtime-unit">bpm</div>
+                    <div class="realtime-status" id="rt-hr-status">Normal</div>
+                </div>
+
+                <div class="realtime-card">
+                    <div class="realtime-icon activity">📊</div>
+                    <h3>HRV</h3>
+                    <div class="realtime-value" id="rt-hrv">62</div>
+                    <div class="realtime-unit">ms</div>
+                    <div class="realtime-status" id="rt-hrv-status">Normal</div>
+                </div>
+
+                <div class="realtime-card">
+                    <div class="realtime-icon droplet">💧</div>
+                    <h3>EDA</h3>
+                    <div class="realtime-value" id="rt-eda">2.5</div>
+                    <div class="realtime-unit">µS</div>
+                    <div class="realtime-status" id="rt-eda-status">Normal</div>
+                </div>
+
+                <div class="realtime-card">
+                    <div class="realtime-icon temp">🌡️</div>
+                    <h3>Temperature</h3>
+                    <div class="realtime-value" id="rt-temp">36.5</div>
+                    <div class="realtime-unit">°C</div>
+                    <div class="realtime-status" id="rt-temp-status">Normal</div>
+                </div>
+            </div>
+
+            <div class="realtime-detail">
+                <h3>Detail Pembacaan Sensor</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Nilai Saat Ini</th>
+                            <th>Rentang Normal</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="realtimeTable">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Riwayat Stres Page -->
+        <div class="page-content" id="historyPage" style="display: none;">
+            <div class="page-header">
+                <h2>Riwayat Stres</h2>
+                <p>Catatan lengkap kondisi stres Anda</p>
+            </div>
+
+            <div class="history-stats">
+                <div class="stat-card red">
+                    <div class="stat-number" id="totalHigh">0</div>
+                    <div class="stat-label">Stres Tinggi</div>
+                </div>
+                <div class="stat-card yellow">
+                    <div class="stat-number" id="totalWarning">0</div>
+                    <div class="stat-label">Waspada</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-number" id="totalNormal">0</div>
+                    <div class="stat-label">Normal</div>
+                </div>
+            </div>
+
+            <div class="history-timeline">
+                <h3>Timeline Hari Ini</h3>
+                <div id="historyTimeline">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Prediction Page -->
+        <div class="page-content" id="aiPage" style="display: none;">
+            <div class="page-header">
+                <h2>AI Prediction & Analysis</h2>
+                <p>Analisis prediktif kesehatan mental Anda</p>
+            </div>
+
+            <div class="prediction-cards">
+                <div class="pred-card burnout">
+                    <h3>🔥 Risiko Burnout</h3>
+                    <div class="pred-percentage" id="burnoutRisk">72%</div>
+                    <div class="pred-bar">
+                        <div class="pred-fill" style="width: 72%; background: #ef4444;"></div>
+                    </div>
+                    <p class="pred-desc">Berdasarkan pola HR dan EDA 7 hari terakhir</p>
+                </div>
+
+                <div class="pred-card depression">
+                    <h3>😔 Risiko Depresi</h3>
+                    <div class="pred-percentage" id="depressionRisk">34%</div>
+                    <div class="pred-bar">
+                        <div class="pred-fill" style="width: 34%; background: #8b5cf6;"></div>
+                    </div>
+                    <p class="pred-desc">Berdasarkan HRV dan pola tidur</p>
+                </div>
+
+                <div class="pred-card anxiety">
+                    <h3>😰 Tingkat Kecemasan</h3>
+                    <div class="pred-percentage" id="anxietyLevel">58%</div>
+                    <div class="pred-bar">
+                        <div class="pred-fill" style="width: 58%; background: #f59e0b;"></div>
+                    </div>
+                    <p class="pred-desc">Berdasarkan fluktuasi EDA harian</p>
+                </div>
+            </div>
+
+            <div class="ai-insights">
+                <h3>💡 AI Insights</h3>
+                <div class="insight-list">
+                    <div class="insight-item">
+                        <span class="insight-icon">⚠️</span>
+                        <div>
+                            <strong>Pola Stres Terdeteksi</strong>
+                            <p>Anda cenderung mengalami stres tinggi antara pukul 14:00-16:00 setiap hari</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">📈</span>
+                        <div>
+                            <strong>Tren Meningkat</strong>
+                            <p>Heart rate rata-rata meningkat 8% dalam 3 hari terakhir</p>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-icon">💤</span>
+                        <div>
+                            <strong>Kualitas Istirahat</strong>
+                            <p>HRV menunjukkan kualitas pemulihan tubuh masih kurang optimal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Breathing Page -->
+        <div class="page-content" id="breathingPage" style="display: none;">
+            <div class="page-header">
+                <h2>Latihan Pernapasan</h2>
+                <p>Teknik pernapasan untuk mengurangi stres</p>
+            </div>
+
+            <div class="breathing-exercise">
+                <div class="breathing-circle" id="breathingCircle">
+                    <div class="breathing-text" id="breathingText">Tarik Napas</div>
+                </div>
+                <button class="breathing-start-btn" id="breathingStartBtn">Mulai Latihan</button>
+            </div>
+
+            <div class="breathing-info">
+                <h3>Teknik Pernapasan 4-7-8</h3>
+                <div class="technique-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Tarik Napas (4 detik)</h4>
+                        <p>Hirup udara melalui hidung selama 4 detik</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Tahan (7 detik)</h4>
+                        <p>Tahan napas selama 7 detik</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Hembuskan (8 detik)</h4>
+                        <p>Keluarkan napas perlahan melalui mulut selama 8 detik</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page-content" id="settingsPage" style="display: none;">
+            <div class="page-header">
+                <h2>Pengaturan</h2>
+                <p>Konfigurasi sistem monitoring</p>
+            </div>
+
+            <div class="settings-section">
+                <h3>Notifikasi</h3>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" checked> Aktifkan notifikasi stres tinggi
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" checked> Peringatan dini burnout
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox"> Notifikasi harian
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Ambang Batas Deteksi</h3>
+                <div class="setting-item">
+                    <label>Heart Rate Tinggi (bpm):</label>
+                    <input type="number" value="90" min="80" max="120">
+                </div>
+                <div class="setting-item">
+                    <label>EDA Tinggi (µS):</label>
+                    <input type="number" value="3.5" min="2" max="5" step="0.1">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Profil Pengguna</h3>
+                <div class="setting-item">
+                    <label>Nama:</label>
+                    <input type="text" placeholder="Nama Anda">
+                </div>
+                <div class="setting-item">
+                    <label>Usia:</label>
+                    <input type="number" placeholder="25">
+                </div>
+                <div class="setting-item">
+                    <label>Jenis Kelamin:</label>
+                    <select>
+                        <option>Laki-laki</option>
+                        <option>Perempuan</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="save-settings-btn">💾 Simpan Pengaturan</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
